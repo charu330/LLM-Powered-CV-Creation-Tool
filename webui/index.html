@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV Studio</title>
+<style>
+:root{
+  --bg:#0b0e17;--bg2:#10142200;--panel:#131829;--panel2:#171d33;--line:#252d49;--tx:#e8ebf7;--mut:#8b94b8;
+  --acc:#7c8cff;--acc2:#38d6c4;--ok:#3ddc97;--warn:#ffc15e;--bad:#ff6b81;--r:16px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+body{background:
+  radial-gradient(900px 500px at 10% -10%,#26317a55,transparent 60%),
+  radial-gradient(800px 500px at 100% 0%,#0f6e6a44,transparent 60%),var(--bg);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10;background:#0b0e17cc}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;color:#0b0e17;font-size:15px;box-shadow:0 6px 22px #7c8cff44}
+h1{font-size:18px;margin:0;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:12px}
+.pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);padding:5px 11px;border-radius:99px;font-size:12px;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.pill.ok .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}.pill.bad .dot{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.pill.ok{color:var(--tx)}
+main{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:22px;padding:22px 28px 40px;max-width:1500px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),#10152a);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0006}
+.card h2{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.num{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0b0e17;font-weight:800;font-size:11px;display:grid;place-items:center}
+.drop{border:1.5px dashed #3a4470;border-radius:12px;padding:20px;text-align:center;color:var(--mut);cursor:pointer;transition:.18s;background:#0d1226}
+.drop:hover,.drop.over{border-color:var(--acc);background:#141b3a;color:var(--tx)}
+.drop b{color:var(--tx)}
+.files{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#1c2447;border:1px solid #2c3664;padding:3px 10px;border-radius:99px;font-size:12px}
+.chip button{all:unset;cursor:pointer;color:var(--mut);padding:0 2px}.chip button:hover{color:var(--bad)}
+textarea,input[type=text],select{width:100%;background:#0d1226;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:.15s}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px #7c8cff22}
+textarea{resize:vertical;min-height:96px}
+label.l{display:block;color:var(--mut);font-size:12px;margin:10px 0 5px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.btn{border:0;border-radius:11px;padding:10px 16px;cursor:pointer;font-weight:600;transition:.15s;background:#202849;color:var(--tx);border:1px solid #2f3a6b}
+.btn:hover{background:#27315c}.btn.sm{padding:5px 11px;font-size:12px;border-radius:9px;font-weight:500}
+.btn.go{background:linear-gradient(135deg,var(--acc),#5b6cf0 55%,var(--acc2));border:0;color:#06091a;font-size:15px;padding:13px;width:100%;box-shadow:0 8px 26px #7c8cff44}
+.btn.go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+details summary{cursor:pointer;color:var(--mut);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;list-style:none}
+details summary::before{content:"▸ ";}details[open] summary::before{content:"▾ "}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.sw input{appearance:none;width:38px;height:22px;border-radius:99px;background:#2a3358;position:relative;cursor:pointer;transition:.2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--acc)}.sw input:checked::after{left:19px}
+.hint{color:var(--mut);font-size:12px}
+/* stepper */
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.st{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;position:relative;overflow:hidden}
+.st small{display:block;color:var(--mut);font-size:11px}
+.st b{font-size:13px}
+.st.on{border-color:var(--acc);background:#18214a}
+.st.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:40%;background:linear-gradient(90deg,transparent,var(--acc2),transparent);animation:sweep 1.2s linear infinite}
+.st.done{border-color:#1f6d52;background:#10291f}.st.done b::after{content:" ✓";color:var(--ok)}
+@keyframes sweep{from{left:-40%}to{left:100%}}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:9px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab.on{color:var(--tx);border-color:var(--acc)}
+.pane{display:none}.pane.on{display:block}
+/* terminal */
+.term{background:#070a14;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.term .bar{display:flex;gap:7px;align-items:center;padding:8px 12px;background:#0d1226;border-bottom:1px solid var(--line);color:var(--mut);font-size:12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term pre{margin:0;padding:12px 14px;font:12.5px/1.55 var(--mono);height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#c8d0f0}
+.term .in{display:flex;border-top:1px solid var(--line);font:12.5px var(--mono)}
+.term .in span{padding:9px 0 9px 14px;color:var(--acc2)}
+.term .in input{flex:1;background:none;border:0;border-radius:0;box-shadow:none;font:12.5px var(--mono);padding:9px 10px}
+.l-step{color:var(--acc2)}.l-err{color:var(--bad)}.l-cmd{color:var(--warn)}.l-ok{color:var(--ok)}.l-dim{color:#6e789e}
+/* preview */
+.sheetwrap{background:#0a0d19;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden;display:flex;justify-content:center}
+.sheet{width:794px;height:1123px;border:0;background:#fff;border-radius:3px;box-shadow:0 12px 40px #000a;transform-origin:top left}
+/* ats */
+.atsgrid{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+@media(max-width:700px){.atsgrid{grid-template-columns:1fr}}
+.ring{position:relative;width:180px;height:180px;margin:auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font-size:42px;line-height:1}.ring .v span{font-size:11px;color:var(--mut);letter-spacing:1.4px}
+.bars .b{margin-bottom:12px}.bars .b div{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:4px}
+.track{height:8px;background:#1b2240;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s}
+.kw{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}
+.kw .k{padding:3px 11px;border-radius:99px;font-size:12px;border:1px solid}
+.k.m{color:var(--ok);border-color:#1f6d52;background:#10291f}
+.k.x{color:var(--bad);border-color:#7a2f3d;background:#2a1118;cursor:pointer}.k.x:hover{background:#3a1520}
+.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.checks li{font-size:12.5px;color:var(--mut)}.checks li.ok::before{content:"✓ ";color:var(--ok)}.checks li.no::before{content:"✗ ";color:var(--bad)}
+/* editor */
+.ed h3{margin:18px 0 8px;font-size:13px;color:var(--acc2);letter-spacing:.4px}
+.ed h3:first-child{margin-top:0}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.bul{list-style:none;padding:0;margin:0 0 8px}.bul li{padding:7px 10px;border-left:2px solid var(--acc);background:#0d1226;margin-bottom:5px;border-radius:0 8px 8px 0;font-size:13px}
+.job{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#0f1428}
+.job .t{font-weight:600}.job .d{color:var(--mut);font-size:12px;margin-bottom:8px}
+.act{display:flex;gap:8px;margin-top:8px}.act input{flex:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.dl a{display:inline-flex;gap:7px;align-items:center;text-decoration:none;color:var(--tx);background:#12301f;border:1px solid #1f6d52;padding:8px 14px;border-radius:11px;font-weight:600}
+.dl a:hover{background:#17402a}
+.msg{margin:8px 0;padding:9px 12px;border-radius:10px;background:#101a3a;border:1px solid #2a376d;font-size:13px}
+.banner{border:1px solid #7a2f3d;background:#2a1118;color:#ffc3cc;padding:12px 14px;border-radius:12px;margin-bottom:14px;white-space:pre-wrap}
+.empty{text-align:center;color:var(--mut);padding:64px 20px}
+.empty .big{font-size:46px;margin-bottom:6px}
+pre.md{white-space:pre-wrap;font:12.5px/1.6 var(--mono);color:#c8d0f0;background:#070a14;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:560px;overflow:auto}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CV</div>
+  <div><h1>CV Studio</h1><div class="sub">Gemma 3 drafts · Llama 2 reviews · LangChain · LlamaIndex — all local, nothing leaves this machine</div></div>
+  <div class="pills">
+    <div class="pill" id="p-ollama"><span class="dot"></span><span>Ollama</span></div>
+    <div class="pill" id="p-models"><span class="dot"></span><span>Models</span></div>
+    <div class="pill" id="p-chrome"><span class="dot"></span><span>PDF export</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: inputs -->
+  <section>
+    <div class="card">
+      <h2><span class="num">1</span>Your CV</h2>
+      <div class="drop" id="drop"><div>📄 <b>Drop your CV here</b> or click to browse</div><div class="hint">.pdf · .docx · .txt · .md — several files are merged</div></div>
+      <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md" hidden>
+      <div class="files" id="files"></div>
+      <label class="l">Extra facts (optional) — anything not in the files</label>
+      <textarea id="info" placeholder="e.g. Led a team of 4. Built a Kafka pipeline processing 2M events/day."></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>Job description</h2>
+      <textarea id="jd" style="min-height:170px" placeholder="Paste the job posting here…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="sample">Load sample CV + job</button><button class="btn sm" id="clear">Clear all</button><span class="hint" id="jdcount" style="text-align:right"></span></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Settings</summary>
+        <label class="l">Drafter model (extracts, tailors)</label><select id="model"></select>
+        <label class="l">Reviewer model (fact-checks every rewrite)</label><select id="reviewer"></select>
+        <label class="l">Embedding model (retrieval)</label><select id="embed"></select>
+        <div class="sw"><span>One page A4<div class="hint">trims least relevant lines</div></span><input type="checkbox" id="onepage" checked></div>
+        <div class="sw"><span>Strict mode<div class="hint">light edits only, no job wording</div></span><input type="checkbox" id="strict"></div>
+      </details>
+    </div>
+
+    <button class="btn go" id="go">✨ Generate tailored CV</button>
+    <div class="hint" id="goHint" style="margin-top:8px;text-align:center"></div>
+  </section>
+
+  <!-- RIGHT: output -->
+  <section>
+    <div class="stepper" id="stepper">
+      <div class="st"><small>Step 1</small><b>Read CV</b></div>
+      <div class="st"><small>Step 2</small><b>Parse job</b></div>
+      <div class="st"><small>Step 3</small><b>Tailor</b></div>
+      <div class="st"><small>Step 4</small><b>ATS check</b></div>
+    </div>
+    <div id="banner"></div>
+
+    <div class="card" id="results">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-t="terminal">⌨ Terminal</button>
+        <button class="tab" data-t="preview">📄 Preview</button>
+        <button class="tab" data-t="ats">📊 ATS score</button>
+        <button class="tab" data-t="editor">✏️ Review &amp; edit</button>
+        <button class="tab" data-t="changes">🔍 What changed</button>
+      </div>
+
+      <div class="pane on" id="pane-terminal">
+        <div class="term">
+          <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">cv-studio — same pipeline as <code>python main.py</code></span></div>
+          <pre id="log"><span class="l-dim">Ready. Add a CV and a job description, then press Generate.</span></pre>
+          <div class="in"><span>cv&gt;</span><input id="cmd" type="text" placeholder="after generation: show · score · skill add Kafka · refine summary … · undo · save" autocomplete="off" disabled></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-preview">
+        <div class="toolbar"><span class="dl" id="dl1"></span><span class="hint" id="pv-note"></span></div>
+        <div class="sheetwrap" id="sheetwrap"><iframe class="sheet" id="sheet" title="CV preview"></iframe></div>
+      </div>
+
+      <div class="pane" id="pane-ats"><div id="ats"></div></div>
+
+      <div class="pane" id="pane-editor"><div class="ed" id="editor"></div></div>
+
+      <div class="pane" id="pane-changes"><pre class="md" id="changes">Generate a CV first.</pre></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let files=[], jobId=null, since=0, lastVersion=-1, snap=null, polling=false, busy=false;
+
+/* ---------- tabs ---------- */
+function showTab(t){$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$$(".pane").forEach(p=>p.classList.toggle("on",p.id==="pane-"+t));if(t==="preview")fitSheet()}
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.t)};
+
+/* ---------- status pills + settings ---------- */
+function pill(id,ok,text){const p=$(id);p.className="pill "+(ok?"ok":"bad");p.lastElementChild.textContent=text}
+async function loadStatus(){
+  try{
+    const s=await (await fetch("/api/status")).json();
+    pill("#p-ollama",s.online,s.online?"Ollama online":"Ollama offline");
+    const need=[s.defaults.model,s.defaults.reviewer,s.defaults.embed_model];
+    const have=n=>s.models.some(m=>m===n||m.split(":")[0]===n.split(":")[0]&&!n.includes(":"));
+    const missing=need.filter(n=>!have(n));
+    pill("#p-models",s.online&&!missing.length,s.online?(missing.length?"Missing: "+missing.join(", "):s.models.length+" models ready"):"No models");
+    pill("#p-chrome",s.chrome,s.chrome?"PDF export on":"No Chrome (DOCX only)");
+    const fill=(id,pref,filter)=>{const el=$(id),list=s.models.filter(filter);if(!list.includes(pref))list.unshift(pref);
+      el.innerHTML=list.map(m=>`<option ${m===pref?"selected":""}>${esc(m)}</option>`).join("")};
+    fill("#model",s.defaults.model,m=>!m.includes("embed"));fill("#reviewer",s.defaults.reviewer,m=>!m.includes("embed"));
+    fill("#embed",s.defaults.embed_model,m=>m.includes("embed"));
+    $("#embed").insertAdjacentHTML("beforeend",'<option>bow</option><option>none</option>');
+    $("#goHint").textContent=s.online?"Output folder: "+s.out_dir:"Start Ollama first:  ollama serve";
+  }catch(e){pill("#p-ollama",false,"Server unreachable")}
+}
+
+/* ---------- inputs ---------- */
+function renderFiles(){$("#files").innerHTML=files.map((f,i)=>`<span class="chip">📎 ${esc(f.name)}${f.sample?" (sample)":""} <button data-i="${i}" title="remove">✕</button></span>`).join("")
+  +(files.length>1?`<div class="hint" style="width:100%;color:var(--warn)">⚠ ${files.length} files will be merged into ONE CV (name and jobs come from all of them). Remove any that are not yours.</div>`:"")}
+$("#files").onclick=e=>{const b=e.target.closest("button");if(b){files.splice(+b.dataset.i,1);renderFiles()}};
+async function addFiles(list){
+  files=files.filter(f=>!f.sample);                       // your own file replaces the demo CV instead of being merged with it
+  for(const f of list){
+    const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]||"");fr.readAsDataURL(f)});
+    files.push({name:f.name,data});
+  }renderFiles()}
+$("#drop").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+["dragover","dragenter"].forEach(ev=>$("#drop").addEventListener(ev,e=>{e.preventDefault();$("#drop").classList.add("over")}));
+["dragleave","drop"].forEach(ev=>$("#drop").addEventListener(ev,e=>{e.preventDefault();$("#drop").classList.remove("over")}));
+$("#drop").addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+$("#jd").addEventListener("input",()=>{$("#jd").dataset.sample=""});
+$("#jd").oninput=()=>{$("#jdcount").textContent=$("#jd").value.trim().split(/\s+/).filter(Boolean).length+" words"};
+$("#clear").onclick=()=>{files=[];renderFiles();$("#info").value="";$("#jd").value="";$("#jd").dataset.sample="";$("#jd").oninput()};
+$("#sample").onclick=async()=>{
+  const s=await (await fetch("/api/sample")).json();
+  files=[{name:s.resume_name,sample:true,data:btoa(unescape(encodeURIComponent(s.resume)))}];renderFiles();
+  $("#info").value="";$("#jd").value=s.jd;$("#jd").dataset.sample="1";$("#jd").oninput();
+};
+
+/* ---------- terminal ---------- */
+function logLine(t){
+  const c=/^\[\d\/4\]/.test(t)?"l-step":/^error|Traceback/.test(t)?"l-err":/^cv>/.test(t)?"l-cmd":/^(ok\.|saved|done)/.test(t)?"l-ok":/^\s+(warning|reviewer|one page)|^\$/.test(t)?"l-dim":"";
+  return `<span class="${c}">${esc(t)}</span>`}
+function appendLogs(lines,reset){
+  const el=$("#log");if(reset)el.innerHTML="";
+  const stick=el.scrollTop+el.clientHeight>=el.scrollHeight-30;
+  el.insertAdjacentHTML("beforeend",(lines.length?lines.map(logLine).join("\n")+"\n":""));
+  if(stick)el.scrollTop=el.scrollHeight}
+
+/* ---------- generate ---------- */
+$("#go").onclick=async()=>{
+  $("#banner").innerHTML="";
+  if(!files.length&&!$("#info").value.trim()){return err("Add at least one CV file or type some facts about yourself.")}
+  if(!$("#jd").value.trim()){return err("Paste the job description.")}
+  if(files.some(f=>f.sample)&&!confirm("The demo CV (Asha Verma) is still loaded, not your CV. Generate with the demo anyway?"))return;
+  if($("#jd").dataset.sample&&files.length&&!files.some(f=>f.sample)&&!confirm("The demo job description is still in the box. Use it anyway?"))return;
+  $("#go").disabled=true;$("#go").innerHTML='<span class="spin"></span>Working…';
+  appendLogs([],true);snap=null;since=0;lastVersion=-1;$("#cmd").disabled=true;
+  $("#editor").innerHTML="";$("#ats").innerHTML="";$("#changes").textContent="Working…";$("#dl1").innerHTML="";
+  setStep(0,"running");showTab("terminal");
+  try{
+    const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      resumes:files,info:$("#info").value,jd:$("#jd").value,model:$("#model").value,reviewer:$("#reviewer").value,
+      embed_model:$("#embed").value,one_page:$("#onepage").checked,strict:$("#strict").checked})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||"request failed");
+    jobId=j.id;location.hash=jobId;poll();
+  }catch(e){err(e.message);resetGo()}
+};
+function resetGo(){$("#go").disabled=false;$("#go").innerHTML="✨ Generate tailored CV"}
+function err(m){$("#banner").innerHTML=`<div class="banner">${esc(m)}</div>`}
+function setStep(n,state){$$("#stepper .st").forEach((el,i)=>{el.className="st"+(state==="done"||i+1<n?" done":(i+1===n&&state==="running"?" on":""))})}
+
+async function poll(){
+  if(polling)return;polling=true;
+  try{
+    while(jobId){
+      const s=await (await fetch(`/api/job/${jobId}?since=${since}`)).json();
+      if(s.error&&!s.state)throw new Error(s.error);
+      appendLogs(s.logs||[]);since=s.log_total;
+      setStep(s.step||1,s.state==="done"?"done":"running");
+      if(s.cv)apply(s);
+      if(s.state==="done"||s.state==="error"){
+        if(s.state==="error"){err(s.error);setStep(s.step||1,"error");$$("#stepper .st").forEach(e=>e.classList.remove("on"))}
+        else{showTab("preview")}
+        resetGo();break}
+      await new Promise(r=>setTimeout(r,600));
+    }
+  }catch(e){err(e.message);resetGo()}
+  polling=false;
+}
+
+/* ---------- apply snapshot ---------- */
+function apply(s){
+  snap=s;
+  if(s.version!==lastVersion){lastVersion=s.version;$("#sheet").src=`/api/job/${jobId}/preview?v=${s.version}`;fitSheet()}
+  renderATS(s);renderEditor(s);
+  $("#changes").textContent=s.changes||"(no changes report)";
+  $("#dl1").innerHTML=(s.files||[]).filter(f=>f.ext==="pdf"||f.ext==="docx").map(f=>`<a href="/api/job/${jobId}/file/${encodeURIComponent(f.name)}">⬇ ${f.ext.toUpperCase()}</a>`).join(" ");
+  $("#pv-note").textContent=(s.dropped&&s.dropped.length?`one page: ${s.dropped.length} least relevant line(s) trimmed · `:"")+"edits show here instantly; press Save to refresh the files";
+  $("#cmd").disabled=false;
+}
+function fitSheet(){
+  const wrap=$("#sheetwrap"),f=$("#sheet");const w=wrap.clientWidth-32;if(w<=0)return;const k=Math.min(1,w/794);
+  f.style.transform=`scale(${k})`;wrap.style.height=(1123*k+32)+"px";f.style.marginRight=(794*k-794)+"px";f.style.marginBottom="0"}
+addEventListener("resize",fitSheet);
+
+function renderATS(s){
+  const a=s.ats,col=a.overall>=80?"var(--ok)":a.overall>=60?"var(--warn)":"var(--bad)",C=2*Math.PI*78;
+  $("#ats").innerHTML=`<div class="atsgrid"><div class="ring"><svg width="180" height="180"><circle cx="90" cy="90" r="78" stroke="#1b2240" stroke-width="12" fill="none"/>
+    <circle cx="90" cy="90" r="78" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-a.overall/100)}" style="transition:stroke-dashoffset .8s"/></svg>
+    <div class="v"><div><b style="color:${col}">${a.overall}</b><br><span>ATS SCORE</span></div></div></div>
+    <div class="bars"><div class="b"><div><span>Keyword coverage</span><span>${a.keyword_score}%</span></div><div class="track"><div class="fill" style="width:${a.keyword_score}%"></div></div></div>
+    <div class="b"><div><span>Structure</span><span>${a.structure_score}%</span></div><div class="track"><div class="fill" style="width:${a.structure_score}%"></div></div></div>
+    <div class="hint">${a.words} words · job: ${esc(s.jd.title||"target role")}${s.jd.company?" @ "+esc(s.jd.company):""}</div></div></div>
+    <h3 style="margin:20px 0 4px;font-size:13px;color:var(--ok)">Matched keywords (${a.matched.length})</h3><div class="kw">${a.matched.map(k=>`<span class="k m">${esc(k)}</span>`).join("")||'<span class="hint">none</span>'}</div>
+    <h3 style="margin:0 0 4px;font-size:13px;color:var(--bad)">Missing keywords (${a.missing.length}) <span class="hint">— click one to prefill “add skill” (only add what is true)</span></h3>
+    <div class="kw">${a.missing.map(k=>`<span class="k x" data-k="${esc(k)}">${esc(k)}</span>`).join("")||'<span class="hint">none 🎉</span>'}</div>
+    <ul class="checks">${a.checks.map(c=>`<li class="${c[1]?"ok":"no"}">${esc(c[0])}</li>`).join("")}</ul>`;
+}
+$("#ats").onclick=e=>{const k=e.target.closest(".k.x");if(k){showTab("editor");const i=$("#sk-in");if(i){i.value=k.dataset.k;i.focus()}}};
+
+function renderEditor(s){
+  if(busy)return;
+  const keep={}; $$("#editor input,#editor textarea").forEach(el=>{if(el.id)keep[el.id]=el.value});
+  const cv=s.cv;
+  $("#editor").innerHTML=`<div class="toolbar"><button class="btn" data-c="undo" ${s.history?"":"disabled"}>↶ Undo (${s.history})</button>
+    <button class="btn" data-c="save">💾 Save files</button><span class="dl">${(s.files||[]).filter(f=>f.ext==="pdf"||f.ext==="docx").map(f=>`<a href="/api/job/${jobId}/file/${encodeURIComponent(f.name)}">⬇ ${f.ext.toUpperCase()}</a>`).join(" ")}</span></div>
+    <div id="msg"></div>
+    <h3>Summary</h3><textarea id="sum-in" style="min-height:90px">${esc(cv.summary||"")}</textarea>
+    <div class="act"><button class="btn sm" data-a="sum-set">Use my text</button><input type="text" id="sum-ai" placeholder="Ask the AI: mention Kafka, keep it short"><button class="btn sm" data-a="sum-ai">✨ Refine</button></div>
+    <h3>Skills</h3><div class="skills">${(cv.skills||[]).map(k=>`<span class="chip">${esc(k)} <button data-rm="${esc(k)}">✕</button></span>`).join("")}</div>
+    <div class="act"><input type="text" id="sk-in" placeholder="Add a skill you really have"><button class="btn sm" data-a="sk-add">Add</button></div>
+    <h3>Experience</h3>${(cv.experience||[]).map((j,i)=>`<div class="job"><div class="t">${esc(j.title)} — ${esc(j.company)}</div><div class="d">${esc(j.dates||"")}</div>
+      <ul class="bul">${(j.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+      <div class="act"><input type="text" id="b-in-${i}" placeholder="Write a new bullet"><button class="btn sm" data-a="b-add" data-i="${i+1}">Add</button></div>
+      <div class="act"><input type="text" id="b-ai-${i}" placeholder="Ask the AI: start every bullet with an action verb"><button class="btn sm" data-a="b-ai" data-i="${i+1}">✨ Refine</button></div></div>`).join("")||'<div class="hint">No jobs found in the CV.</div>'}
+    <h3>Achievements</h3><ul class="bul">${(cv.achievements||[]).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+    <div class="act"><input type="text" id="ach-in" placeholder="Add an achievement"><button class="btn sm" data-a="ach-add">Add</button></div>`;
+  Object.entries(keep).forEach(([id,v])=>{const el=$("#"+id);if(el&&id!=="sum-in")el.value=v});
+}
+$("#editor").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const v=id=>($("#"+id)?.value||"").trim(), one=t=>t.replace(/\s*\n\s*/g," ");
+  let line=null;
+  if(b.dataset.c)line=b.dataset.c;
+  else if(b.dataset.rm)line="skill remove "+b.dataset.rm;
+  else switch(b.dataset.a){
+    case"sum-set":line=v("sum-in")&&"summary "+one(v("sum-in"));break;
+    case"sum-ai":line=v("sum-ai")&&"refine summary "+v("sum-ai");break;
+    case"sk-add":line=v("sk-in")&&"skill add "+v("sk-in");break;
+    case"b-add":line=v("b-in-"+(b.dataset.i-1))&&`bullet ${b.dataset.i} ${v("b-in-"+(b.dataset.i-1))}`;break;
+    case"b-ai":line=v("b-ai-"+(b.dataset.i-1))&&`refine job ${b.dataset.i} ${v("b-ai-"+(b.dataset.i-1))}`;break;
+    case"ach-add":line=v("ach-in")&&"achievement "+v("ach-in");break}
+  if(line)run(line,b);
+};
+$("#cmd").onkeydown=e=>{if(e.key==="Enter"&&e.target.value.trim()){const l=e.target.value.trim();e.target.value="";run(l)}};
+
+async function run(line,btn){
+  if(!jobId||busy)return;busy=true;const old=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>'}
+  $("#cmd").disabled=true;
+  try{
+    const r=await fetch(`/api/job/${jobId}/command`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({line,since})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||"failed");
+    busy=false;appendLogs(j.snapshot.logs);since=j.snapshot.log_total;apply(j.snapshot);
+    const m=$("#msg");if(m)m.innerHTML=`<div class="msg">${esc(j.message.split("\n")[0])}</div>`;
+  }catch(e){busy=false;const m=$("#msg");if(m)m.innerHTML=`<div class="banner">${esc(e.message)}</div>`}
+  busy=false;if(btn){btn.disabled=false;btn.innerHTML=old}$("#cmd").disabled=false;$("#cmd").focus();
+}
+
+loadStatus();setInterval(loadStatus,15000);
+/* reattach to a running/finished job after a page refresh: gui URL ends with #<jobId> */
+if(/^#[0-9a-f]{10}$/.test(location.hash)){jobId=location.hash.slice(1);$("#go").disabled=true;poll();
+  const t=new URLSearchParams(location.search).get("tab");if(t)setTimeout(()=>showTab(t),1500)}
+</script>
+</body>
+</html>

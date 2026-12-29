@@ -1,0 +1,5 @@
+{"name": "Asha Verma", "email": "asha.verma@example.com", "phone": "+91 98765 43210",
+ "companies": ["Northwind Retail", "Contoso Labs"],
+ "titles": ["Senior Software Engineer", "Software Engineer"],
+ "skills": ["Java", "Spring Boot", "Python", "Flask", "SQL", "PostgreSQL", "Redis", "Docker", "AWS", "Git", "REST APIs"],
+ "education_institutions": ["Visvesvaraya Technological University"]}

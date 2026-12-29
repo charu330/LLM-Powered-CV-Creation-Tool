@@ -1,0 +1,7 @@
+langchain-core>=0.3,<0.4
+langchain-ollama>=0.3,<0.4
+pdfplumber>=0.10
+python-docx>=1.1
+llama-index-core>=0.12,<0.13
+llama-index-embeddings-ollama>=0.5,<0.7
+banks<2.2            # newer 'banks' (pulled in by llama-index-core) uses Python 3.10-only syntax; this pin keeps Python 3.9 working

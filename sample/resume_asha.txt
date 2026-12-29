@@ -1,0 +1,29 @@
+Asha Verma
+asha.verma@example.com | +91 98765 43210 | Bengaluru, India | github.com/ashaverma
+
+SUMMARY
+Backend engineer with 5 years of experience building data services.
+
+EXPERIENCE
+Senior Software Engineer, Northwind Retail, Jan 2022 - Present
+- Built Java and Spring Boot microservices that process 2 million orders per day
+- Reduced API latency by 35% by adding Redis caching and tuning SQL queries
+- Mentored 3 junior engineers and led weekly code reviews
+
+Software Engineer, Contoso Labs, Jul 2019 - Dec 2021
+- Developed REST APIs in Python and Flask for an inventory platform
+- Migrated a monolith to Docker containers on AWS, cutting deployment time from 2 hours to 20 minutes
+- Wrote unit tests with PyTest, raising coverage to 85%
+
+EDUCATION
+B.Tech in Computer Science, Visvesvaraya Technological University, 2015 - 2019
+
+SKILLS
+Java, Spring Boot, Python, Flask, SQL, PostgreSQL, Redis, Docker, AWS, Git, REST APIs
+
+ACHIEVEMENTS
+- AWS Certified Developer - Associate (2021)
+- Winner, Northwind internal hackathon 2023
+
+PROJECTS
+Order Tracker - a Kafka-based tool that streams order status updates to a dashboard

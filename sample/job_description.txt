@@ -1,0 +1,20 @@
+Backend Engineer - Order Platform (Fabrikam Commerce)
+
+We are looking for a Backend Engineer to build high-throughput services for our order platform.
+
+Requirements:
+- 3+ years of experience with Java and Spring Boot
+- Strong knowledge of SQL and PostgreSQL
+- Experience with Kafka for event streaming
+- Experience deploying with Docker and Kubernetes on AWS
+- Solid understanding of REST APIs and microservices
+
+Nice to have:
+- Redis caching
+- CI/CD pipelines with Jenkins
+- Mentoring junior engineers
+
+Responsibilities:
+- Design and build scalable microservices
+- Improve latency and reliability of order processing
+- Participate in code reviews and mentor teammates

@@ -1,0 +1,41 @@
+{
+  "title": "Backend Engineer",
+  "company": "Fabrikam Commerce",
+  "required_skills": [
+    "Java",
+    "Spring Boot",
+    "SQL",
+    "PostgreSQL",
+    "Kafka",
+    "Docker",
+    "Kubernetes",
+    "AWS"
+  ],
+  "preferred_skills": [
+    "Redis",
+    "Jenkins",
+    "REST APIs",
+    "Microservices"
+  ],
+  "responsibilities": [
+    "Design and build scalable microservices",
+    "Improve latency and reliability of order processing",
+    "Participate in code reviews and mentor teammates"
+  ],
+  "keywords": [
+    "Java",
+    "Spring Boot",
+    "SQL",
+    "PostgreSQL",
+    "Kafka",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Redis",
+    "Jenkins",
+    "REST APIs",
+    "Microservices"
+  ],
+  "_warnings": [],
+  "_text": "Backend Engineer - Order Platform (Fabrikam Commerce)\n\nWe are looking for a Backend Engineer to build high-throughput services for our order platform.\n\nRequirements:\n- 3+ years of experience with Java and Spring Boot\n- Strong knowledge of SQL and PostgreSQL\n- Experience with Kafka for event streaming\n- Experience deploying with Docker and Kubernetes on AWS\n- Solid understanding of REST APIs and microservices\n\nNice to have:\n- Redis caching\n- CI/CD pipelines with Jenkins\n- Mentoring junior engineers\n\nResponsibilities:\n- Design and build scalable microservices\n- Improve latency and reliability of order processing\n- Participate in code reviews and mentor teammates"
+}

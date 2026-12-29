@@ -1,0 +1,27 @@
+Meera Iyer
+meera.iyer@example.com | +91 98000 22222 | Chennai, India | github.com/meera-example
+
+OBJECTIVE
+Recent computer science graduate seeking an entry-level data analyst role where I can apply Python, SQL and visualisation skills.
+
+EDUCATION
+B.E. Computer Science, Anna University, 2020 - 2024, CGPA 8.6
+
+SKILLS
+Python | SQL | Pandas | Tableau | Excel | Git
+
+INTERNSHIP
+Data Analyst Intern, Finserve Analytics, Jun 2023 to Aug 2023
+• Cleaned and merged 5 customer datasets (about 200K rows) with Pandas
+• Built a Tableau dashboard that tracked weekly churn for the sales team
+• Wrote 12 SQL queries used in the monthly reporting pack
+
+PROJECTS
+Retail Sales Forecasting
+• Trained a time-series model on 3 years of store sales and reached 9% MAPE
+• Published the notebook and a short README on GitHub
+Movie Recommender
+• Built a content-based recommender over 10K movies using TF-IDF and cosine similarity
+
+CERTIFICATIONS
+Google Data Analytics Certificate | SQL (Intermediate), HackerRank

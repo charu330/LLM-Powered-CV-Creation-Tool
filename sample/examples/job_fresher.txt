@@ -1,0 +1,15 @@
+Junior Data Analyst
+
+We are hiring a Junior Data Analyst to support our reporting team.
+
+What you will do:
+- Clean and analyse data using SQL and Python
+- Build dashboards in Tableau or Power BI
+- Present weekly insights to business stakeholders
+- Automate recurring reports in Excel
+
+What we look for:
+- Degree in computer science, statistics or a related field
+- Strong SQL and Python (Pandas)
+- Experience with a BI tool such as Tableau
+- Good communication skills
