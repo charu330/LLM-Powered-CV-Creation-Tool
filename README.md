@@ -150,7 +150,7 @@ sequenceDiagram
     T->>R: index every fact, query with job requirements
     R-->>T: facts ranked by relevance (ranking only, writes no text)
     T->>B: Stage 1 - which job keywords does this CV truly evidence?
-    B-->>T: evidenced keywords and gaps (checked against the CV text; gaps are never inserted)
+    B-->>T: evidenced keywords and gaps (checked against the CV text, gaps are never inserted)
     loop every summary sentence and bullet
         T->>A: rewrite this bullet using the job's wording, keep numbers and facts
         A-->>T: draft (JSON)
